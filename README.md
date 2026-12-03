@@ -49,7 +49,7 @@ Several `yaml` files are included to help you quickly set up a weather map card 
 
 For the overlays to display properly, you will need the `area`, `region` and `rain` entities activated in the config flow (or switched on later with **Reconfigure**).
 
-Besides the rain map and the town and region weather icons, the card can show NEA's own map overlays from the [rain areas page](https://www.nea.gov.sg/weather/rain-areas) — landmarks, townships, MRT stations and expressways — each with its own toggle, and NEA's rain intensity legend below the map.
+Besides the rain map and the town and region weather icons, the card can show map overlays based on NEA's [rain areas page](https://www.nea.gov.sg/weather/rain-areas) — landmarks, townships, MRT stations and expressways — each with its own toggle, plus a rain intensity legend below the map. These images, and the forecast condition icons, are bundled with the integration (served from `/local/nea_sg_weather/`) instead of hotlinking nea.gov.sg, whose site rebuild made the old `assets/images` URLs 404.
 
 1. `input_boolean.yaml`: to set up `input_boolean` toggles for the map overlays
 2. `automations.yaml`: automations to manage how the map toggles work
@@ -63,5 +63,5 @@ Rainfall sensors are created dynamically from the live NEA API — no static sta
 
 Sensors include location attributes so they can be displayed on a Lovelace map card.
 
-For entity pictures to display correctly, copy all image files in `www/weather/` to your `config/www/weather/` folder.
+Entity pictures are served from the icons bundled with the integration, so no manual file copying is needed.
 ![image](https://user-images.githubusercontent.com/57534857/171048147-5e6dcfd3-40c4-4eff-a09c-f1f6c31ddb92.png)

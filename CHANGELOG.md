@@ -1,5 +1,11 @@
 Unreleased
 
+- **Fixed**: forecast condition icons and the example card's map overlays
+  (base map, landmarks, townships, MRT, expressway, rain legend) no longer
+  hotlink `www.nea.gov.sg/assets/images/...`, which all 404 after NEA's
+  site rebuild (issue #62). All static images except the live rain map are
+  now bundled under `www/` and served from `/local/nea_sg_weather/`. See
+  `docs/ASSET-PROVENANCE.md` for the origin of each file
 - Added a **Reconfigure** option to change which entities an instance sets
   up (weather entity, areas, region sensors, rain, scan interval, timeout)
   without removing and re-adding it. The name and prefix are kept, so entity

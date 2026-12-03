@@ -69,7 +69,7 @@
         📍 **Closest Station:** [{{ station }} ({{ dist }} km)](https://www.google.com/maps/search/?api=1&query={{ lat }},{{ lon }}) · **2-hr Area:** {{ area }} ({{ cond }})
         🌡️ **{{ temp }} °C** · 💧 **{{ hum }}% RH** · 💨 **{{ wind }} km/h ({{ brg }}°)** · 🌫️ **PM2.5 {{ pm25 }} μg/m³** · **PSI {{ psi }}** ({{ reg }}, {{ rdist }} km)
     - type: picture-elements
-      image: 'https://www.nea.gov.sg/assets/images/map/base-853.png'
+      image: '/local/nea_sg_weather/map/base-853.png'
       elements:
           - type: conditional
             conditions:
@@ -106,7 +106,7 @@
                 state: "on"
             elements:
             - type: image
-              image: 'https://www.nea.gov.sg/assets/images/map/Landmarks.png'
+              image: '/local/nea_sg_weather/map/Landmarks.png'
               style:
                 left: 50%
                 top: 50%
@@ -120,7 +120,7 @@
                 state: "on"
             elements:
             - type: image
-              image: 'https://www.nea.gov.sg/assets/images/map/SG-Township.png'
+              image: '/local/nea_sg_weather/map/SG-Township.png'
               style:
                 left: 50%
                 top: 50%
@@ -134,7 +134,7 @@
                 state: "on"
             elements:
             - type: image
-              image: 'https://www.nea.gov.sg/assets/images/map/MRT.png'
+              image: '/local/nea_sg_weather/map/MRT.png'
               style:
                 left: 50%
                 top: 50%
@@ -148,7 +148,7 @@
                 state: "on"
             elements:
             - type: image
-              image: 'https://www.nea.gov.sg/assets/images/map/expressway.png'
+              image: '/local/nea_sg_weather/map/expressway.png'
               style:
                 left: 50%
                 top: 50%
@@ -433,7 +433,7 @@
                 top: 30%
                 transform: none
     - type: picture
-      image: 'https://www.nea.gov.sg/assets/images/temp/rain-legend.jpg'
+      image: '/local/nea_sg_weather/map/rain-legend.jpg'
       tap_action:
         action: none
     - type: entities
