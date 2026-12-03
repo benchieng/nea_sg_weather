@@ -1,5 +1,8 @@
 Unreleased
 
+- **Fixed**: bundled images are now actually reachable — Home Assistant only
+  serves `/local` from `config/www`, so the integration registers
+  `/local/nea_sg_weather` against its own `www/` folder during setup
 - **Fixed**: forecast condition icons and the example card's map overlays
   (base map, landmarks, townships, MRT, expressway, rain legend) no longer
   hotlink `www.nea.gov.sg/assets/images/...`, which all 404 after NEA's

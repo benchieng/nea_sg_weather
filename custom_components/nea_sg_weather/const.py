@@ -46,7 +46,9 @@ RAIN_MAP_GIF_URL = "https://www.weather.gov.sg/weather-rain-area-50km/"
 # Icons are bundled with the integration (served from www/) instead of
 # hotlinking nea.gov.sg, whose site rebuild removed the legacy
 # /assets/images/ static path (see issue #62).
-FORECAST_ICON_BASE_URL = "/local/nea_sg_weather/icons/weather-bg/"
+WWW_URL = "/local/nea_sg_weather"
+
+FORECAST_ICON_BASE_URL = f"{WWW_URL}/icons/weather-bg/"
 
 MAP_CONDITION = {
     "Mist": ATTR_CONDITION_FOG,

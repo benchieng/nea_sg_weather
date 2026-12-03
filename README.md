@@ -63,5 +63,5 @@ Rainfall sensors are created dynamically from the live NEA API — no static sta
 
 Sensors include location attributes so they can be displayed on a Lovelace map card.
 
-Entity pictures are served from the icons bundled with the integration, so no manual file copying is needed.
+Entity pictures and the example card's map images are served from the icons and maps bundled with the integration — it registers `/local/nea_sg_weather/` from its own `www/` folder at startup, so no manual file copying is needed. (If for some reason the images do not appear, you can also copy the contents of `custom_components/nea_sg_weather/www/` to `config/www/nea_sg_weather/` manually; HA serves that folder the same way.)
 ![image](https://user-images.githubusercontent.com/57534857/171048147-5e6dcfd3-40c4-4eff-a09c-f1f6c31ddb92.png)

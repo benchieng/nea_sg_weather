@@ -7,6 +7,8 @@ import logging
 
 from asyncio import timeout
 
+import os
+
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     CONF_NAME,
@@ -43,6 +45,7 @@ from .const import (
     DEFAULT_TIMEOUT,
     DOMAIN,
     REGIONS,
+    WWW_URL,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -68,6 +71,33 @@ def get_platforms(config_entry: ConfigEntry) -> dict:
     _platforms["platforms"] = list(_platforms["platforms"])
 
     return _platforms
+
+
+async def async_setup(hass: HomeAssistant, config: dict) -> bool:
+    """Register the bundled images (icons, map overlays) as a static path.
+
+    Home Assistant only serves /local from config/www, so without this its
+    bundled www/ folder would be unreachable from the frontend.
+    """
+    http = getattr(hass, "http", None)
+    if http is not None:
+        try:
+            from homeassistant.components.http import StaticPathConfig
+
+            await http.async_register_static_paths(
+                [
+                    StaticPathConfig(
+                        WWW_URL,
+                        os.path.join(os.path.dirname(__file__), "www"),
+                        cache_headers=True,
+                    )
+                ]
+            )
+        except Exception:  # noqa: BLE001 - bundled images are optional
+            _LOGGER.exception(
+                "Could not serve bundled images at %s; entity pictures may 404", WWW_URL
+            )
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> bool:
